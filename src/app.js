@@ -16,11 +16,13 @@ async function search(more) {
   try {
     let items, hasMore;
     if (source === 'images') {
-      const r = await fetch(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}&page=${page+1}&page_size=20`);
+      const r = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=20&gsroffset=${page*20}&gsrsearch=${encodeURIComponent(query + ' filetype:bitmap')}&prop=imageinfo&iiprop=url&iiurlwidth=500`);
       if (!r.ok) throw new Error(r.status);
       const j = await r.json();
-      items = j.results.map(x => ({ thumb: x.thumbnail, full: x.thumbnail, gif: false, title: x.title }));
-      hasMore = page + 1 < j.page_count;
+      if (j.error) throw new Error(j.error.code);
+      items = Object.values(j.query?.pages || {}).sort((x, y) => x.index - y.index)
+        .map(x => ({ thumb: x.imageinfo[0].thumburl, full: x.imageinfo[0].thumburl, gif: false, title: x.title }));
+      hasMore = !!j.continue;
     } else {
       const lang = /[\u0590-\u05FF]/.test(query) ? 'he' : 'en';
       const r = await fetch(`https://api.giphy.com/v1/${source}/search?api_key=${encodeURIComponent(key)}&q=${encodeURIComponent(query)}&limit=24&offset=${page*24}&lang=${lang}&rating=pg-13`);

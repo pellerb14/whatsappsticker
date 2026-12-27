@@ -40,7 +40,7 @@ a{color:var(--acc)}small{display:block;text-align:center;color:var(--dim);margin
 <p id="status" role="status"></p>
 <div id="grid"></div>
 <button id="more" hidden>עוד תוצאות</button>
-<small>Powered by GIPHY · תמונות: Openverse</small>
+<small>Powered by GIPHY · תמונות: Wikimedia Commons</small>
 <div id="sheet" hidden><div>
 <button id="close">→ חזרה</button>
 <div class="row"><button data-fit="cover" aria-pressed="true">ממלא את הריבוע</button><button data-fit="contain" aria-pressed="false">כל התמונה</button></div>
@@ -79,9 +79,9 @@ a{color:var(--acc)}small{display:block;text-align:center;color:var(--dim);margin
     mod
   ));
 
-  // node_modules/js-binary-schema-parser/lib/index.js
+  // ../../stickers/node_modules/js-binary-schema-parser/lib/index.js
   var require_lib = __commonJS({
-    "node_modules/js-binary-schema-parser/lib/index.js"(exports) {
+    "../../stickers/node_modules/js-binary-schema-parser/lib/index.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -136,9 +136,9 @@ a{color:var(--acc)}small{display:block;text-align:center;color:var(--dim);margin
     }
   });
 
-  // node_modules/js-binary-schema-parser/lib/parsers/uint8.js
+  // ../../stickers/node_modules/js-binary-schema-parser/lib/parsers/uint8.js
   var require_uint8 = __commonJS({
-    "node_modules/js-binary-schema-parser/lib/parsers/uint8.js"(exports) {
+    "../../stickers/node_modules/js-binary-schema-parser/lib/parsers/uint8.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -232,9 +232,9 @@ a{color:var(--acc)}small{display:block;text-align:center;color:var(--dim);margin
     }
   });
 
-  // node_modules/js-binary-schema-parser/lib/schemas/gif.js
+  // ../../stickers/node_modules/js-binary-schema-parser/lib/schemas/gif.js
   var require_gif = __commonJS({
-    "node_modules/js-binary-schema-parser/lib/schemas/gif.js"(exports) {
+    "../../stickers/node_modules/js-binary-schema-parser/lib/schemas/gif.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -440,9 +440,9 @@ a{color:var(--acc)}small{display:block;text-align:center;color:var(--dim);margin
     }
   });
 
-  // node_modules/gifuct-js/lib/deinterlace.js
+  // ../../stickers/node_modules/gifuct-js/lib/deinterlace.js
   var require_deinterlace = __commonJS({
-    "node_modules/gifuct-js/lib/deinterlace.js"(exports) {
+    "../../stickers/node_modules/gifuct-js/lib/deinterlace.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -470,9 +470,9 @@ a{color:var(--acc)}small{display:block;text-align:center;color:var(--dim);margin
     }
   });
 
-  // node_modules/gifuct-js/lib/lzw.js
+  // ../../stickers/node_modules/gifuct-js/lib/lzw.js
   var require_lzw = __commonJS({
-    "node_modules/gifuct-js/lib/lzw.js"(exports) {
+    "../../stickers/node_modules/gifuct-js/lib/lzw.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -562,9 +562,9 @@ a{color:var(--acc)}small{display:block;text-align:center;color:var(--dim);margin
     }
   });
 
-  // node_modules/gifuct-js/lib/index.js
+  // ../../stickers/node_modules/gifuct-js/lib/index.js
   var require_lib2 = __commonJS({
-    "node_modules/gifuct-js/lib/index.js"(exports) {
+    "../../stickers/node_modules/gifuct-js/lib/index.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -646,9 +646,9 @@ a{color:var(--acc)}small{display:block;text-align:center;color:var(--dim);margin
     }
   });
 
-  // node_modules/gifenc/dist/gifenc.js
+  // ../../stickers/node_modules/gifenc/dist/gifenc.js
   var require_gifenc = __commonJS({
-    "node_modules/gifenc/dist/gifenc.js"(exports) {
+    "../../stickers/node_modules/gifenc/dist/gifenc.js"(exports) {
       var __defProp2 = Object.defineProperty;
       var __markAsModule = (target) => __defProp2(target, "__esModule", { value: true });
       var __export = (target, all) => {
@@ -1503,11 +1503,12 @@ a{color:var(--acc)}small{display:block;text-align:center;color:var(--dim);margin
     try {
       let items, hasMore;
       if (source === "images") {
-        const r = await fetch(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}&page=${page + 1}&page_size=20`);
+        const r = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=20&gsroffset=${page * 20}&gsrsearch=${encodeURIComponent(query + " filetype:bitmap")}&prop=imageinfo&iiprop=url&iiurlwidth=500`);
         if (!r.ok) throw new Error(r.status);
         const j = await r.json();
-        items = j.results.map((x) => ({ thumb: x.thumbnail, full: x.thumbnail, gif: false, title: x.title }));
-        hasMore = page + 1 < j.page_count;
+        if (j.error) throw new Error(j.error.code);
+        items = Object.values(j.query?.pages || {}).sort((x, y) => x.index - y.index).map((x) => ({ thumb: x.imageinfo[0].thumburl, full: x.imageinfo[0].thumburl, gif: false, title: x.title }));
+        hasMore = !!j.continue;
       } else {
         const lang = /[\u0590-\u05FF]/.test(query) ? "he" : "en";
         const r = await fetch(`https://api.giphy.com/v1/${source}/search?api_key=${encodeURIComponent(key)}&q=${encodeURIComponent(query)}&limit=24&offset=${page * 24}&lang=${lang}&rating=pg-13`);
