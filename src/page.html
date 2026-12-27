@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>סטיקרים</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#14201c;--dim:#63706b;--acc:#128c5a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1513;--card:#1a2421;--ink:#e8efec;--dim:#93a29c;--acc:#25b877}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px -apple-system,system-ui,sans-serif;padding:calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));max-width:600px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center}h1{font-size:24px;margin:0}
+button,input{font:inherit;color:inherit;border:0;border-radius:12px;padding:11px 14px;background:var(--card)}
+input{width:100%;min-width:0}
+form,.row{display:flex;gap:8px;margin:12px 0}
+.primary,[aria-pressed=true]{background:var(--acc);color:#fff}
+.row>button{flex:1}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#grid button{padding:4px;aspect-ratio:1;overflow:hidden}
+#grid img{width:100%;height:100%;object-fit:contain}
+#status,p{color:var(--dim)}
+#more{width:100%;margin-top:12px}
+#sheet{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 14px 24px}
+#sheet>div{max-width:400px;margin:auto}
+.frame{aspect-ratio:1;border-radius:16px;background:repeating-conic-gradient(#8883 0 25%,transparent 0 50%) 0/24px 24px;display:grid;place-items:center;text-align:center}
+.frame>*{grid-area:1/1}#preview{width:100%;height:100%}#preview:not([src]){visibility:hidden}
+#save{width:100%}#save:disabled{opacity:.45}
+a{color:var(--acc)}small{display:block;text-align:center;color:var(--dim);margin-top:16px}
+</style>
+</head>
+<body>
+<header><h1>סטיקרים</h1><button id="gear" aria-label="הגדרות">⚙️</button></header>
+<div id="setup" hidden>
+<p>פותחים מפתח API חינמי ב־<a href="https://developers.giphy.com/dashboard/" target="_blank" rel="noopener">developers.giphy.com</a> ומדביקים כאן. הוא נשמר רק בדפדפן הזה.</p>
+<div class="row"><input id="key" dir="ltr" placeholder="Giphy API key" autocomplete="off" autocapitalize="off"><button id="saveKey" class="primary">שמור</button></div>
+</div>
+<form id="form"><input id="q" type="search" placeholder="מה מחפשים?" enterkeyhint="search"><button class="primary">חפש</button></form>
+<div class="row"><button data-source="stickers" aria-pressed="true">סטיקרים</button><button data-source="gifs" aria-pressed="false">GIF</button><button data-source="images" aria-pressed="false">תמונות</button></div>
+<p id="status" role="status"></p>
+<div id="grid"></div>
+<button id="more" hidden>עוד תוצאות</button>
+<small>Powered by GIPHY · תמונות: Openverse</small>
+<div id="sheet" hidden><div>
+<button id="close">→ חזרה</button>
+<div class="row"><button data-fit="cover" aria-pressed="true">ממלא את הריבוע</button><button data-fit="contain" aria-pressed="false">כל התמונה</button></div>
+<div class="frame"><img id="preview" alt="תצוגה מקדימה"><span id="progress"></span></div>
+<div class="row"><button id="save" class="primary" disabled>שמור לתמונות</button></div>
+<p>בחלון שנפתח בוחרים "שמור תמונה". אחר כך בווטסאפ: סמל הסטיקרים ← יצירה ← בוחרים את התמונה.</p>
+</div></div>
+<script>/*APP*/</script>
+</body>
+</html>
